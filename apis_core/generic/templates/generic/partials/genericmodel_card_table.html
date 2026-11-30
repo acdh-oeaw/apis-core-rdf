@@ -1,16 +1,24 @@
 {% load generic %}
 <table class="table table-hover">
-  {% modeldict object as d %}
-  {% for key, value in d.items %}
-    {% model_field_template_lookup_list object key "table_row" as template_list %}
-    {% include template_list %}
-  {% endfor %}
 
-  {% block apps %}
-    {% app_templates suffix="/partials/object_table_suffix.html" as table_suffix_templates %}
-    {% for template in table_suffix_templates %}
-      {% include template %}
-    {% endfor %}
-  {% endblock apps %}
+  {% block genericmodel.table-content %}
+    {% block genericmodel.table-content.model-dict %}
+      {% modeldict object as d %}
+      {% for key, value in d.items %}
+        {% model_field_template_lookup_list object key "table_row" as template_list %}
+        {% include template_list %}
+      {% endfor %}
+    {% endblock genericmodel.table-content.model-dict %}
+
+    {% block genericmodel.table-content.apps %}
+
+      {% block apps %}
+        {% app_templates suffix="/partials/object_table_suffix.html" as table_suffix_templates %}
+        {% for template in table_suffix_templates %}
+          {% include template %}
+        {% endfor %}
+      {% endblock apps %}
+    {% endblock genericmodel.table-content.apps %}
+  {% endblock genericmodel.table-content %}
 
 </table>
