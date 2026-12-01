@@ -1,0 +1,14 @@
+{% load i18n %}
+{% load collections %}
+{% collection_content_objects object as sccos %}
+{% if sccos %}
+  <tr>
+    <th>Collections</th>
+    <td>
+      {% for scco in sccos %}
+        <a href="{{ scco.get_listview_url }}?filterset-collection={{ scco.collection.pk }}">{{ scco.collection }}</a>
+        {% if not forloop.last %},{% endif %}
+      {% endfor %}
+    </td>
+  </tr>
+{% endif %}
