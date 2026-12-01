@@ -54,3 +54,5 @@ class Command(BaseCommand):
                 self.stdout.flush()
                 SearchEntry.reindex_model_instance(instance)
                 cnt += 1
+            if number_of_instances > 0:
+                self.stdout.write("")
