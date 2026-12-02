@@ -6,6 +6,7 @@ from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import ImproperlyConfigured, ValidationError
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from apis_core.generic.abc import GenericModel
 from apis_core.utils import rdf
@@ -40,6 +41,10 @@ class Uri(GenericModel, models.Model):
     object to an external resource, asserting that this object is the "same as"
     the external object).
     """
+
+    class Meta:
+        verbose_name = _("uri")
+        verbose_name_plural = _("uris")
 
     uri = models.URLField(blank=True, null=True, unique=True, max_length=255)
     content_type = models.ForeignKey(ContentType, on_delete=models.CASCADE, null=True)
