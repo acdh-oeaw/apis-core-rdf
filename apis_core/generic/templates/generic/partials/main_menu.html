@@ -1,6 +1,7 @@
 {% load i18n %}
 {% load generic %}
 {% get_pure_genericmodels as genericmodels %}
+{% sort_object_on_attribute genericmodels "_meta.verbose_name_plural" as genericmodels %}
 {% any_view_permission genericmodels as anyperm %}
 {% if anyperm %}
   <li class="nav-item dropdown">
