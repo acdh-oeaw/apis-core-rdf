@@ -9,7 +9,7 @@ class EntityIDTable(GenericTable):
         orderable=False,
     )
     canonical_url = TemplateColumn(
-        "<a href='{{ record.content_object.get_canonical_url }}'>Canonical URL</a>",
+        "<a href='{% url 'apis_core:canonical-entity' record.pk %}'>Canonical URL</a>",
         orderable=False,
     )
 
