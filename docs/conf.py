@@ -14,7 +14,7 @@ from pathlib import Path
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = 'ANERO'
+project = 'APIS'
 copyright = f"2016 - {date.today().year}, Austrian Centre for Digital Humanities at the Austrian Academy of Sciences"
 # The default is "Author name not set"
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-author
