@@ -3,7 +3,7 @@ from collections import defaultdict
 
 from django import template
 from django.apps import apps
-from django.contrib.contenttypes.fields import GenericForeignKey
+from django.contrib.contenttypes.fields import GenericForeignKey, GenericRelation
 from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import ObjectDoesNotExist
 from django.db import models
@@ -60,6 +60,11 @@ def modeldict(instance, fields=None, exclude=None, exclude_noneditable=True):
             del data[ct_field]
             fk_field = instance._meta.get_field(field.fk_field)
             del data[fk_field]
+    for field in filter(
+        lambda x: isinstance(x, GenericRelation), get_model_fields(instance)
+    ):
+        if getattr(instance, field.name):
+            data[field] = getattr(instance, field.name).all()
     return data
 
 
