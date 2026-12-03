@@ -1,4 +1,5 @@
 import functools
+from warnings import deprecated
 
 from django.db import models
 from django.urls import reverse
@@ -20,6 +21,9 @@ class Entity(GenericModel):
         search_initial = True
 
     @property
+    @deprecated(
+        "The `get_canonical_url` method will be dropped, because it pointed to a wrong or non existing url"
+    )
     def get_canonical_url(self):
         return reverse("apis_core:canonical-entity", args=[self.pk])
 
