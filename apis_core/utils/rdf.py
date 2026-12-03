@@ -3,16 +3,13 @@
 
 import inspect
 import logging
-import tomllib
 from collections import defaultdict
 from copy import copy
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Tuple, Union
-from warnings import deprecated
 
 from AcdhArcheAssets.uri_norm_rules import get_normalized_uri
-from django.template.utils import get_app_template_dirs
 from rdflib import RDF, BNode, Graph, URIRef
 from rdflib.exceptions import ParserError
 
@@ -53,24 +50,6 @@ def resolve(obj, graph):
     return obj
 
 
-@deprecated("Please switch to using objects instead of toml files.")
-def load_path(path: str | Path) -> dict:
-    """
-    Load a tomlfile either from a path or from the directory
-    `triple_configs` in any of the app directories.
-    """
-    if isinstance(path, str):
-        files = [
-            directory / path for directory in get_app_template_dirs("triple_configs")
-        ]
-        files = list(filter(lambda file: file.exists(), files))
-        if files:
-            path = files[0]
-        else:
-            raise ValueError(f"Could not find {path}")
-    return tomllib.loads(Path(path).read_text())
-
-
 def graph_matches_config(graph: Graph, configfile: Path) -> dict:
     """
     Check if a file contains a config that matches this
@@ -88,8 +67,6 @@ def graph_matches_config(graph: Graph, configfile: Path) -> dict:
                     config["attributes"][key.lower()] = copy(value.value)
                 case Relation():
                     config["relations"][value.name] = copy(value.value)
-    else:
-        config = load_path(configfile)
     for _filter in config.get("filters", [[(None, None)]]):
         if isinstance(_filter, dict):
             _filter = _filter.items()
