@@ -14,6 +14,7 @@ from django.db import models
 from django.db.models import Case, F, Field, Q, Value, When
 from django.db.models.functions import Greatest
 from django.db.models.lookups import PatternLookup
+from django.utils.translation import gettext_lazy as _
 
 from .utils import (
     get_models_registered_for_search,
@@ -138,6 +139,8 @@ class SearchEntry(models.Model):
     objects = SearchManager()
 
     class Meta:
+        verbose_name = _("search entry")
+        verbose_name_plural = _("search entries")
         app_label = "search"
         unique_together = ["content_type", "object_id"]
         indexes = [
