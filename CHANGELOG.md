@@ -1,5 +1,45 @@
 # Changelog
 
+## [0.75.0](https://github.com/acdh-oeaw/apis-core-rdf/compare/v0.74.3...v0.75.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* **utils:** the `utils.rdf.load_path` method was deprecated in v0.61.0 and is now removed
+
+### Features
+
+* **collections:** ship a partial to include collections in object table ([6b80310](https://github.com/acdh-oeaw/apis-core-rdf/commit/6b803107776581908f2fb3775f5a268d6221a29f))
+* **core:** update bootstrap-multiselect to version 2.0.0 ([5f89c69](https://github.com/acdh-oeaw/apis-core-rdf/commit/5f89c696c3bf2f997406a78d724b6bc12ff3a660)), closes [#2583](https://github.com/acdh-oeaw/apis-core-rdf/issues/2583)
+* **entities:** add verbose name to entity IDs ([4f9088e](https://github.com/acdh-oeaw/apis-core-rdf/commit/4f9088e60c20dc25a6c7c740fd95582bd3fd00ad))
+* **generic:** add a default template for generic foreign key values ([7553d59](https://github.com/acdh-oeaw/apis-core-rdf/commit/7553d59a5f1b70d3c47d326c3aaca5a9c42e9a18))
+* **generic:** sort list of generic models in main menu ([fd481f9](https://github.com/acdh-oeaw/apis-core-rdf/commit/fd481f9c1d53c86898144e2ab8083a0f25b38b7f))
+* **generic:** surround relevant genericmodel.table parts with blocks ([8afc39d](https://github.com/acdh-oeaw/apis-core-rdf/commit/8afc39d41fedb2a71e209c109e2bba2c936eea69))
+* **search:** add newline after every content type in mgmt command ([8e5c4bf](https://github.com/acdh-oeaw/apis-core-rdf/commit/8e5c4bf4d07acdeedcf68b42110e370529b45bd6)), closes [#2621](https://github.com/acdh-oeaw/apis-core-rdf/issues/2621)
+* **search:** add verbose name to Search Entries ([86b26dc](https://github.com/acdh-oeaw/apis-core-rdf/commit/86b26dcb56c8c90b7e93e1978acee54aac07016c))
+* **uris:** add verbose name + translation to Uri model ([b5908ac](https://github.com/acdh-oeaw/apis-core-rdf/commit/b5908accc85c092ce216266c1b90b4e8d1cf777d))
+
+
+### Bug Fixes
+
+* **entities:** depracate the `get_canonical_url` method ([42ff948](https://github.com/acdh-oeaw/apis-core-rdf/commit/42ff948eafd00ed6e870119c46af5d1972c75ed4))
+* **entities:** use `canonical-entity` url instead `get_canonical_url` ([2466680](https://github.com/acdh-oeaw/apis-core-rdf/commit/2466680545f493e3339ecd1752f082ffa34fec70))
+* **generic:** override fk widgets in filterset forms ([9697f67](https://github.com/acdh-oeaw/apis-core-rdf/commit/9697f671033324089e7fe6f2a166e8788c22cb4d)), closes [#2281](https://github.com/acdh-oeaw/apis-core-rdf/issues/2281)
+* **utils:** drop deprecated `load_path` method ([9dfd642](https://github.com/acdh-oeaw/apis-core-rdf/commit/9dfd6425bc92421af3c102bec2e2fcb32848a8c0))
+
+
+### Documentation
+
+* add an introduction text to the index page ([131b134](https://github.com/acdh-oeaw/apis-core-rdf/commit/131b134c571b7902f5b8f6cdfb1879c5a38b6bd0))
+* add link to test coverage ([b51ba86](https://github.com/acdh-oeaw/apis-core-rdf/commit/b51ba86a801c8a9824cf6b203f1509fbc9cbecdd))
+* **admin:** fix heading start ([ea6f07b](https://github.com/acdh-oeaw/apis-core-rdf/commit/ea6f07b9f2b0c22e628aa36e5e4fb3e711e763b0))
+* **admin:** update the ontology admin guide ([2ba0ece](https://github.com/acdh-oeaw/apis-core-rdf/commit/2ba0ece7a82d0d62448bdc5bc16c36c4322de4a1))
+* **conf.py:** enable the autodoc extension ([59dd03f](https://github.com/acdh-oeaw/apis-core-rdf/commit/59dd03fdb35f7572d011907152888ab81bba6aa1))
+* **conf.py:** enable the myst `substitution` extension ([26b1b8a](https://github.com/acdh-oeaw/apis-core-rdf/commit/26b1b8a4078dd91641818c401cfa1c163953f00d))
+* **conf.py:** use APIS for now as project name ([b7ead1e](https://github.com/acdh-oeaw/apis-core-rdf/commit/b7ead1e67c5a62a6cc4eafb05be3be58d4d8a68c))
+* remove unused mkdocs configuration file ([b6272bb](https://github.com/acdh-oeaw/apis-core-rdf/commit/b6272bb6d7d3eef741f544d4b4baebd28e2920f4))
+* replace all occurrences of `APIS` with a variable ([1c7754c](https://github.com/acdh-oeaw/apis-core-rdf/commit/1c7754c14d61ecb21bb02be10f14faedcf5042e7))
+
 ## [0.74.3](https://github.com/acdh-oeaw/apis-core-rdf/compare/v0.74.2...v0.74.3) (2026-11-23)
 
 
