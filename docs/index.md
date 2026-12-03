@@ -27,4 +27,5 @@ user/glossary.md
 develop/_changelog.md
 develop/index.md
 ../apidocs/index.rst
+Test coverage <https://acdh-oeaw.github.io/apis-core-rdf/htmlcov/>
 ```
