@@ -24,6 +24,8 @@ def contenttype(model):
 @register.simple_tag
 def modeldict(instance, fields=None, exclude=None, exclude_noneditable=True):
     data = {}
+    fields = fields or instance.Config.detailview_fields
+    exclude = exclude or instance.Config.detailview_exclude
     for f in get_model_fields(instance):
         if not getattr(f, "editable", False) and exclude_noneditable:
             continue
