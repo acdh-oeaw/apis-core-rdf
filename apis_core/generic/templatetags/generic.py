@@ -45,8 +45,7 @@ def modeldict(instance, fields=None, exclude=None, exclude_noneditable=True):
         if fn := getattr(instance, f"get_{field.name}_display", False):
             data[field] = fn()
         if getattr(field, "m2m_field_name", False):
-            values = getattr(instance, field.name).all()
-            data[field] = ", ".join([str(value) for value in values])
+            data[field] = getattr(instance, field.name).all()
     # if there are generic foreign keys defined in the model,
     # return the object they point to and remove the
     # individual attributes they are composed of. if the
