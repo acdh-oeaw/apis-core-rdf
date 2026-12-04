@@ -39,6 +39,8 @@ class GenericModel(models.Model):
         overview_section = _("Generic models")
         index_for_search = True
         enable_uris = True
+        detailview_fields = None
+        detailview_exclude = None
 
     @classmethod
     def check(cls, **kwargs):

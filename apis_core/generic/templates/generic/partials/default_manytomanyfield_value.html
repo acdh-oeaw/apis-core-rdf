@@ -1,0 +1,9 @@
+{% if value %}
+  {% for item in value %}
+    {% if item.get_absolute_url %}
+      <a href="{{ item.get_absolute_url }}">{{ item }}</a>
+    {% else %}
+      {{ item }}
+    {% endif %}
+  {% endfor %}
+{% endif %}

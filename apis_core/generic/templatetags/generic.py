@@ -3,7 +3,7 @@ from collections import defaultdict
 
 from django import template
 from django.apps import apps
-from django.contrib.contenttypes.fields import GenericForeignKey
+from django.contrib.contenttypes.fields import GenericForeignKey, GenericRelation
 from django.contrib.contenttypes.models import ContentType
 from django.core.exceptions import ObjectDoesNotExist
 from django.db import models
@@ -24,6 +24,8 @@ def contenttype(model):
 @register.simple_tag
 def modeldict(instance, fields=None, exclude=None, exclude_noneditable=True):
     data = {}
+    fields = fields or instance.Config.detailview_fields
+    exclude = exclude or instance.Config.detailview_exclude
     for f in get_model_fields(instance):
         if not getattr(f, "editable", False) and exclude_noneditable:
             continue
@@ -45,8 +47,7 @@ def modeldict(instance, fields=None, exclude=None, exclude_noneditable=True):
         if fn := getattr(instance, f"get_{field.name}_display", False):
             data[field] = fn()
         if getattr(field, "m2m_field_name", False):
-            values = getattr(instance, field.name).all()
-            data[field] = ", ".join([str(value) for value in values])
+            data[field] = getattr(instance, field.name).all()
     # if there are generic foreign keys defined in the model,
     # return the object they point to and remove the
     # individual attributes they are composed of. if the
@@ -60,6 +61,11 @@ def modeldict(instance, fields=None, exclude=None, exclude_noneditable=True):
             del data[ct_field]
             fk_field = instance._meta.get_field(field.fk_field)
             del data[fk_field]
+    for field in filter(
+        lambda x: isinstance(x, GenericRelation), get_model_fields(instance)
+    ):
+        if getattr(instance, field.name):
+            data[field] = getattr(instance, field.name).all()
     return data
 
 
