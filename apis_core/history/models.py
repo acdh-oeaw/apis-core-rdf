@@ -10,10 +10,9 @@ from django.db.models import Q
 from django.urls import reverse
 from django.utils import timezone
 from simple_history import utils
-from simple_history.models import HistoricalRecords, ModelChange
+from simple_history.models import HistoricalRecords
 
 from apis_core.generic.abc import GenericModel
-from apis_core.generic.templatetags.generic import modeldict
 
 
 class APISHistoricalRecords(HistoricalRecords):
@@ -60,33 +59,16 @@ class APISHistoryTableBase(GenericModel, models.Model):
         return reverse("apis_core:history:reset", args=[ct, self.history_id])
 
     def get_diff(self, other_version=None):
-        if self.history_type == "-":
-            return None
+        old_version = other_version or self.prev_record or type(self)()
 
-        new_version_dict = modeldict(self.instance, exclude_noneditable=False)
+        included_m2m_fields = {field.name for field in old_version._history_m2m_fields}
+        included_fields = {f.name for f in old_version.tracked_fields}
 
-        old_version = other_version or self.prev_record or None
-        old_version_dict = dict()
-        if old_version:
-            old_version_dict = modeldict(
-                old_version.instance, exclude_noneditable=False
-            )
+        fields = included_fields | included_m2m_fields
 
-        # the `modeldict` method uses the field as a dict key but we are only interested
-        # in the `.name` of the field, so lets replace the keys:
-        new_version_dict = {key.name: value for key, value in new_version_dict.items()}
-        old_version_dict = {key.name: value for key, value in old_version_dict.items()}
-
-        newchanges = []
-        for field, value in new_version_dict.items():
-            old_value = old_version_dict.pop(field, None)
-            if (value or old_value) and value != old_value:
-                newchanges.append(ModelChange(field, old_value, value))
-        for field, value in old_version_dict.items():
-            if value is not None:
-                newchanges.append(ModelChange(field, value, None))
-
-        return sorted(newchanges, key=lambda change: change.field)
+        return self.diff_against(
+            old_version, included_fields=fields, foreign_keys_are_objs=True
+        )
 
 
 class VersionMixin(models.Model):
