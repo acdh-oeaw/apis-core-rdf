@@ -1,0 +1,6 @@
+{% extends "widgets/autocomplete.html" %}
+
+{% block summary %}
+  {{ block.super }}
+  {% include "widgets/autocomplete_select_multiple_selection.html" with fieldname=widget.name object_list=widget.value %}
+{% endblock summary %}

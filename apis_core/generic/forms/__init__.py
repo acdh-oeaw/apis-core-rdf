@@ -9,13 +9,14 @@ from django.core.exceptions import ValidationError
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
-from apis_core.core.fields import (
-    ApisListSelect2,
-    ApisModelSelect2,
-    ApisModelSelect2Multiple,
-)
+from apis_core.core.fields import ApisListSelect2
 from apis_core.generic.abc import GenericModel
 from apis_core.generic.forms.fields import ModelImportChoiceField
+from apis_core.generic.widgets import (
+    AutocompleteImport,
+    AutocompleteSelect,
+    AutocompleteSelectMultiple,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -47,12 +48,7 @@ class GenericImportForm(forms.Form):
         self.fields["url"] = ModelImportChoiceField(
             queryset=self.Meta.model.objects.all()
         )
-        ct = ContentType.objects.get_for_model(self.Meta.model)
-        url = reverse("apis_core:generic:autocompleteexternalonly", args=[ct])
-        self.fields["url"].widget = ApisModelSelect2(
-            url, attrs={"data-html": True, "data-tags": 1}
-        )
-        self.fields["url"].widget.choices = self.fields["url"].choices
+        self.fields["url"].widget = AutocompleteImport(self.Meta.model)
         self.helper = FormHelper()
         self.helper.add_input(Submit("submit", _("Submit")))
 
@@ -74,8 +70,8 @@ class GenericFilterSetForm(forms.Form):
         # override the fields pointing to other models,
         # to make them use the autocomplete widgets
         override_fieldtypes = {
-            "ModelMultipleChoiceField": ApisModelSelect2Multiple,
-            "ModelChoiceField": ApisModelSelect2,
+            "ModelMultipleChoiceField": AutocompleteSelectMultiple,
+            "ModelChoiceField": AutocompleteSelect,
         }
         for field in self.fields:
             clsname = self.fields[field].__class__.__name__
@@ -84,11 +80,9 @@ class GenericFilterSetForm(forms.Form):
                     self.fields[field]._queryset.model
                 )
                 if issubclass(ct.model_class(), GenericModel):
-                    url = reverse("apis_core:generic:autocomplete", args=[ct])
                     self.fields[field].widget = override_fieldtypes[clsname](
-                        url, attrs={"data-html": True}
+                        ct.model_class()
                     )
-                    self.fields[field].widget.choices = self.fields[field].choices
 
 
 class GenericModelForm(forms.ModelForm):
@@ -124,9 +118,9 @@ class GenericModelForm(forms.ModelForm):
         # override the fields pointing to other models,
         # to make them use the autocomplete widgets
         override_fieldtypes = {
-            "ModelMultipleChoiceField": ApisModelSelect2Multiple,
-            "ModelChoiceField": ApisModelSelect2,
-            "ModelImportChoiceField": ApisModelSelect2,
+            "ModelMultipleChoiceField": AutocompleteSelectMultiple,
+            "ModelChoiceField": AutocompleteSelect,
+            "ModelImportChoiceField": AutocompleteSelect,
         }
         for field in self.fields:
             clsname = self.fields[field].__class__.__name__
@@ -135,11 +129,9 @@ class GenericModelForm(forms.ModelForm):
                     self.fields[field]._queryset.model
                 )
                 if issubclass(ct.model_class(), GenericModel):
-                    url = reverse("apis_core:generic:autocomplete", args=[ct])
                     self.fields[field].widget = override_fieldtypes[clsname](
-                        url, attrs={"data-html": True}
+                        ct.model_class()
                     )
-                    self.fields[field].widget.choices = self.fields[field].choices
 
     def clean(self):
         cleaned_data = super().clean()

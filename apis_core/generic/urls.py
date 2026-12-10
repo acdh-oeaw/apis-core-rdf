@@ -63,14 +63,14 @@ urlpatterns = [
                     name="merge",
                 ),
                 path("enrich/<int:pk>", views.Enrich.as_view(), name="enrich"),
-                path("autocomplete", views.Autocomplete.as_view(), name="autocomplete"),
                 path("import", views.Import.as_view(), name="import"),
-                path(
-                    "autocomplete/externalonly",
-                    views.Autocomplete.as_view(),
-                    {"external_only": True},
-                    name="autocompleteexternalonly",
-                ),
+                path("autocomplete/", include("apis_core.generic.autocomplete_urls")),
+                # path(
+                #    "autocomplete/externalonly",
+                #    views.Autocomplete.as_view(),
+                #    {"external_only": True},
+                #    name="autocompleteexternalonly",
+                # ),
             ]
         ),
     ),

@@ -1,0 +1,6 @@
+<div class="suggestion create"
+     hx-get="{{ select_endpoint }}?q={{ q|urlencode }}"
+     hx-include="previous input[name='fieldname']{% if multiple %}, previous select{% endif %}"
+     hx-target="previous summary"
+     hx-swap="innerHTML"
+     onclick="this.closest('details').open=false">Create "{{ q }}"</div>

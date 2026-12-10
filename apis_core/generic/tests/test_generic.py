@@ -18,7 +18,6 @@ routes = [
     ("/generic_tests.person/delete/1", "delete_person", 200),
     ("/generic_tests.person/update/1", "change_person", 200),
     ("/generic_tests.person/duplicate/1", "add_person", 302),
-    ("/generic_tests.person/autocomplete", "view_person", 200),
     ("/generic_tests.person/import", "add_person", 200),
     ("/generic_tests.person/selectmergeorenrich/1", "add_person", 200),
     ("/generic_tests.person/merge/1/2", "change_person", 200),
@@ -165,19 +164,6 @@ class TestGeneric(object):
         assert response.status_code == 200
         assert Person.objects.get(pk=p.pk).last_name == data["last_name"]
         assert Person.objects.get(pk=p.pk).first_name == data["first_name"]
-
-    def test_person_autocomplete(self, setup, admin_client):
-        """Check if we find a person using autocomplete"""
-        p = self.unique
-        response = admin_client.get(
-            f"/generic_tests.person/autocomplete?q={p.first_name}"
-        )
-        assert response.status_code == 200
-        expected = {
-            "results": [{"id": str(p.pk), "selected_text": str(p), "text": str(p)}],
-            "pagination": {"more": False},
-        }
-        assert response.json() == expected
 
     def test_person_table_export_filename(self, rf, admin_user):
         """Check if the person table provides the correct export filename"""
