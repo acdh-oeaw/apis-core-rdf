@@ -1,0 +1,7 @@
+{% if q and page_obj.number == 1 and page_obj.object_list.model.get_add_permission in perms %}
+  {% include "generic/partials/autocomplete_choices_create.html" with multiple=True %}
+{% endif %}
+{% for object in page_obj %}
+  {% include "generic/partials/autocomplete_choices_suggestion.html" with multiple=True %}
+{% endfor %}
+{% include "generic/partials/autocomplete_choices_external.html" with multiple=True %}

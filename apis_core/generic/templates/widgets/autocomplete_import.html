@@ -1,0 +1,9 @@
+{% extends "widgets/autocomplete.html" %}
+
+{% block summary %}
+  {{ block.super }}
+  {{ widget.value|default:"Search..." }}
+  <input type="hidden"
+         name="{{ widget.name }}"
+         {% if widget.value != None %}value="{{ widget.value }}"{% endif %}>
+{% endblock summary %}

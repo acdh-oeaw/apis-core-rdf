@@ -1,0 +1,5 @@
+{{ object|default:"Search..." }}
+{% if request.GET.q %}<span class="created">Created ✔</span>{% endif %}
+<input type="hidden"
+       name="{{ fieldname }}"
+       {% if object != None %}value="{{ object.pk }}"{% endif %}>

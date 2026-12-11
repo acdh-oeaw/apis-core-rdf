@@ -1,0 +1,9 @@
+{% for result in external %}
+  <div class="suggestion external"
+       hx-post="{{ select_endpoint }}"
+       hx-include="previous input[name='fieldname']"
+       hx-target="previous summary"
+       hx-swap="innerHTML"
+       hx-vals='{"text": "{{ result.text|escapejs }}", "value": "{{ result.id|escapejs }}"}'
+       onclick="this.closest('details').open=false;">Import {{ result.text|safe }}</div>
+{% endfor %}

@@ -1,0 +1,13 @@
+<div class="suggestion"
+     hx-get="{{ select_endpoint }}?{% if multiple %}toggle{% else %}pk{% endif %}={{ object.pk }}"
+     hx-include="previous input[name='fieldname']{% if multiple %}, previous select{% endif %}"
+     hx-target="previous summary"
+     hx-swap="innerHTML"
+     onclick="this.closest('details').open=false">
+  <div {% if forloop.last and page_obj.has_next %}hx-get="{{ request.path }}{% querystring page=page_obj.next_page_number %}" hx-trigger="intersect once" hx-swap="afterend" hx-target="closest .suggestion" {% endif %}>
+    <span class="suggestionctr me-3 text-secondary">
+      {% widthratio page_obj.number|add:-1 1 page_obj.paginator.per_page as items %}{{ items|add:forloop.counter }}/{{ page_obj.paginator.count }}
+    </span>
+    {{ object }}
+  </div>
+</div>

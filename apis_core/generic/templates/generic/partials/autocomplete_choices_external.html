@@ -1,0 +1,14 @@
+{% if not page_obj or not page_obj.has_next %}
+  <hr>
+  <div class="d-flex justify-content-center">
+    <h1>External results:</h1>
+  </div>
+  {% for result in external %}
+    <div class="suggestion external"
+         hx-get="{{ select_endpoint }}?q={{ result.id|urlencode }}"
+         hx-include="previous input[name='fieldname']{% if multiple %}, previous select{% endif %}"
+         hx-target="previous summary"
+         hx-swap="innerHTML"
+         onclick="this.closest('details').open=false">Import {{ result.text|safe }}</div>
+  {% endfor %}
+{% endif %}
