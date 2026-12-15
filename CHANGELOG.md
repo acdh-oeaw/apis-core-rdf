@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.76.0](https://github.com/acdh-oeaw/apis-core-rdf/compare/v0.75.0...v0.76.0) (2026-12-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* **core:** drop dumpdata view
+
+### Features
+
+* **core:** drop dumpdata view ([8baa7c9](https://github.com/acdh-oeaw/apis-core-rdf/commit/8baa7c93d35cd4c2595867b0b64c55c292bc20a4))
+* **generic:** add `GenericRelation` keys to default dict output ([16f05cf](https://github.com/acdh-oeaw/apis-core-rdf/commit/16f05cfce7df5ddd277b919a5f482ed814c6e6fa))
+* **generic:** add a value template for manytomany fields ([a5fc551](https://github.com/acdh-oeaw/apis-core-rdf/commit/a5fc5515007e79470f656fa334131cd77135a885))
+* **generic:** drop the pfp specific serialization logic ([33e718b](https://github.com/acdh-oeaw/apis-core-rdf/commit/33e718b8a847942fa9ca34ab3fe5506917f431ee))
+* **generic:** introduce `detailview_exclude` & `detailview_fields` ([e7c71e4](https://github.com/acdh-oeaw/apis-core-rdf/commit/e7c71e45d45a5005076f0cecef642d1a14c7a24e))
+* **generic:** set m2m fields as queryset in modeldict templatetag ([6d8dd75](https://github.com/acdh-oeaw/apis-core-rdf/commit/6d8dd75387125350cb801afc4cd73eb3b1348b02))
+* **history:** adapt `fields_changed` template to work with ModelChange ([4281bfe](https://github.com/acdh-oeaw/apis-core-rdf/commit/4281bfe0f95e2ddc369c6b47f0931e7dffc31eb1))
+* **history:** adapt the diff templatetags to work with ModelChange ([87c630d](https://github.com/acdh-oeaw/apis-core-rdf/commit/87c630d5d5ce35ceb45840de2dad98f1f52d113f))
+* **history:** revert back to use of simple histories `diff_against` ([ee4d9da](https://github.com/acdh-oeaw/apis-core-rdf/commit/ee4d9dadad669df25061bd28890626c7f8369953))
+
+
+### Bug Fixes
+
+* **utils:** make the `datadump` helper work again ([f34e215](https://github.com/acdh-oeaw/apis-core-rdf/commit/f34e2158c26fb90572143f1b01280c18231fec5a)), refs [#2571](https://github.com/acdh-oeaw/apis-core-rdf/issues/2571)
+
 ## [0.75.0](https://github.com/acdh-oeaw/apis-core-rdf/compare/v0.74.3...v0.75.0) (2026-12-03)
 
 
