@@ -62,7 +62,7 @@ class APISHistoryTableBase(GenericModel, models.Model):
         old_version = other_version or self.prev_record or type(self)()
 
         included_m2m_fields = {field.name for field in old_version._history_m2m_fields}
-        included_fields = {f.name for f in old_version.tracked_fields}
+        included_fields = {f.name for f in old_version.tracked_fields if f.editable}
 
         fields = included_fields | included_m2m_fields
 
