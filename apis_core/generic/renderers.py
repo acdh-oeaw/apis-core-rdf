@@ -21,6 +21,7 @@ class GenericRDFBaseRenderer(renderers.BaseRenderer):
 
     format = "ttl"
     rdflib_format = None
+    serializer_prefixes = ["ttl"]
 
     def render(self, data, accepted_media_type=None, renderer_context=None):
         result = Graph()
@@ -62,21 +63,25 @@ class GenericRDFXMLRenderer(GenericRDFBaseRenderer):
     format = "rdf"
     media_type = "application/rdf+xml"
     rdflib_format = "xml"
+    serializer_prefixes = ["rdf"]
 
 
 class GenericRDFN3Renderer(GenericRDFBaseRenderer):
     format = "rdf"
     media_type = "text/n3"
     rdflib_format = "n3"
+    serializer_prefixes = ["rdf"]
 
 
 class CidocTTLRenderer(GenericRDFBaseRenderer):
     format = "cidoc"
     media_type = "text/ttl"
     rdflib_format = "ttl"
+    serializer_prefixes = ["cidoc"]
 
 
 class CidocXMLRenderer(GenericRDFBaseRenderer):
     format = "cidoc"
     media_type = "application/rdf+xml"
     rdflib_format = "xml"
+    serializer_prefixes = ["cidoc"]

@@ -62,8 +62,8 @@ class ModelViewSet(viewsets.ModelViewSet):
         serializer_class_modules = module_paths(
             self.model, path="serializers", suffix="Serializer"
         )
-        if renderer is not None:
-            prefix = makeclassprefix(renderer.format)
+        for sprefix in getattr(renderer, "serializer_prefixes", []):
+            prefix = makeclassprefix(sprefix)
             serializer_class_modules = (
                 module_paths(
                     self.model, path="serializers", suffix=f"{prefix}Serializer"
