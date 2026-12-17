@@ -178,8 +178,8 @@ class GenericModelCidocSerializer(BaseSerializer):
                 self.appellation_uri,
             )
         )
-        g.add((self.appellation_uri, RDFS.label, Literal(str(instance))))
-        g.add((self.instance_uri, RDFS.label, Literal(str(instance))))
+        g.add((self.appellation_uri, RDFS.label, Literal(instance.get_rdf_label())))
+        g.add((self.instance_uri, RDFS.label, Literal(instance.get_rdf_label())))
         # Add RDF types
         for rdf_type in instance.get_rdf_types():
             g.add((self.instance_uri, RDF.type, rdf_type))
