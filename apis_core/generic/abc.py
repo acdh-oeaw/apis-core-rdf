@@ -91,6 +91,9 @@ class GenericModel(models.Model):
     def get_count(cls):
         return cls.objects.count()
 
+    def get_rdf_label(self):
+        return str(self)
+
     def get_edit_url(self):
         return reverse("apis_core:generic:update", args=[type(self), self.id])
 
