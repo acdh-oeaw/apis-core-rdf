@@ -33,3 +33,4 @@ class ConfigModel(ValidationModel):
     overview_section: Optional[Union[str, Promise]] = None
     detailview_fields: Optional[list[str]] = None
     detailview_exclude: Optional[list[str]] = None
+    detailview_include: Optional[list[str]] = None
