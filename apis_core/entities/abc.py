@@ -106,6 +106,11 @@ class E21_Person(Entity):
     def get_rdf_types(cls):
         return [CRM.E21_Person]
 
+    def get_rdf_label(self):
+        if self.surname and self.forename:
+            return f"{self.surname}, {self.forename}"
+        return super().get_rdf_label()
+
 
 class E53_Place(Entity):
     """
