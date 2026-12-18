@@ -101,12 +101,12 @@ def permission_fullname(action: str, model: object) -> str:
 @functools.lru_cache
 def module_paths(model, path: str = "", suffix: str = "") -> tuple:
     paths = list(map(lambda x: x[:-1] + [path] + x[-1:], mro_paths(model)))
-    prepends = []
-    for prepend in getattr(settings, "ADDITIONAL_MODULE_LOOKUP_PATHS", []):
-        prepends.extend(
-            list(map(lambda x: prepend.split(".") + [path] + x[-1:], mro_paths(model)))
+    appends = []
+    for append in getattr(settings, "ADDITIONAL_MODULE_LOOKUP_PATHS", []):
+        appends.extend(
+            list(map(lambda x: append.split(".") + [path] + x[-1:], mro_paths(model)))
         )
-    classes = tuple(".".join(prefix) + suffix for prefix in prepends + paths)
+    classes = tuple(".".join(prefix) + suffix for prefix in paths + appends)
     return classes
 
 
