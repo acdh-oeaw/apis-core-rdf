@@ -56,27 +56,32 @@ class GenericRDFTurtleRenderer(GenericRDFBaseRenderer):
     format = "ttl"
     media_type = "text/turtle"
     rdflib_format = "turtle"
+    serializer_prefix = "rdf"
 
 
 class GenericRDFXMLRenderer(GenericRDFBaseRenderer):
     format = "rdf"
     media_type = "application/rdf+xml"
     rdflib_format = "xml"
+    serializer_prefix = "rdf"
 
 
 class GenericRDFN3Renderer(GenericRDFBaseRenderer):
     format = "rdf"
     media_type = "text/n3"
     rdflib_format = "n3"
+    serializer_prefix = "rdf"
 
 
 class CidocTTLRenderer(GenericRDFBaseRenderer):
     format = "cidoc"
     media_type = "text/ttl"
     rdflib_format = "ttl"
+    serializer_prefix = "cidoc"
 
 
 class CidocXMLRenderer(GenericRDFBaseRenderer):
     format = "cidoc"
     media_type = "application/rdf+xml"
     rdflib_format = "xml"
+    serializer_prefix = "cidoc"
