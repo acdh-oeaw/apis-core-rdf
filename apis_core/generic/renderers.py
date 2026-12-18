@@ -74,14 +74,14 @@ class GenericRDFN3Renderer(GenericRDFBaseRenderer):
 
 
 class CidocTTLRenderer(GenericRDFBaseRenderer):
-    format = "cidoc"
-    media_type = "text/ttl"
+    format = "ttl+cidoc"
+    media_type = "text/turtle+cidoc"
     rdflib_format = "ttl"
     serializer_prefix = "cidoc"
 
 
 class CidocXMLRenderer(GenericRDFBaseRenderer):
-    format = "cidoc"
-    media_type = "application/rdf+xml"
+    format = "xml+cidoc"
+    media_type = "application/rdf+xml+cidoc"
     rdflib_format = "xml"
     serializer_prefix = "cidoc"
