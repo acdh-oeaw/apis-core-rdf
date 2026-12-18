@@ -9,7 +9,7 @@ class E21_PersonCidocSerializer(GenericModelCidocSerializer):
     def to_representation(self, instance):
         g = super().to_representation(instance)
 
-        if hasattr(instance, "forename"):
+        if instance.forename:
             forename_uri = URIRef(APPELLATION[f"forename_{instance.id}"])
             g.add(
                 (
@@ -27,7 +27,7 @@ class E21_PersonCidocSerializer(GenericModelCidocSerializer):
             )
             g.add((forename_uri, RDFS.label, Literal(instance.forename)))
 
-        if hasattr(instance, "surname"):
+        if instance.surname:
             surname_uri = URIRef(APPELLATION[f"surname_{instance.id}"])
             g.add(
                 (
