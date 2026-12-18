@@ -128,7 +128,7 @@ def import_string(dotted_path):
 
 @functools.lru_cache
 def first_member_match(dotted_path_list: tuple[str], fallback=None) -> object:
-    logger.debug("Looking for matching class in %s", dotted_path_list)
+    logger.debug("Looking for matching class in: \n%s", "\n".join(dotted_path_list))
     pathgen = map(import_string, dotted_path_list)
     result = next(filter(bool, pathgen), None)
     if result:
