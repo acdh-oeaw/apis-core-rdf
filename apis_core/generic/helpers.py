@@ -121,9 +121,15 @@ def makeclassprefix(string: str) -> str:
 def import_string(dotted_path):
     try:
         return module_loading.import_string(dotted_path)
-    except (ModuleNotFoundError, ImportError) as e:
+    except ModuleNotFoundError as e:
         logger.debug("Could not load %s: %s", dotted_path, e)
-        return False
+    except ImportError as e:
+        # The ANSI escape sequence `\x1b[31;` makes the output red
+        # in a console, the escape sequence `\x1b[0m` resets the color
+        # to the default. Certainly not compatible with *every* terminal
+        # but for most modern ones it should work.
+        logger.debug("Could not load %s: \x1b[31;20m%s\x1b[0m", dotted_path, e)
+    return False
 
 
 @functools.lru_cache
