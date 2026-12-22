@@ -2,7 +2,6 @@ import logging
 
 from rdflib import Graph
 from rest_framework import renderers
-from rest_framework.exceptions import APIException
 
 logger = logging.getLogger(__name__)
 
@@ -37,17 +36,19 @@ class GenericRDFBaseRenderer(renderers.BaseRenderer):
                         for prefix, namespace in graph.namespaces():
                             result.bind(prefix, namespace, override=False)
             case {"detail": detail}:
-                raise APIException(detail)
+                return detail
             case Graph():
                 # Handle case where data is a single graph
                 result = data
                 # Ensure namespaces are properly bound in the single graph case
                 for prefix, namespace in data.namespaces():
                     result.bind(prefix, namespace, override=False)
-            case _:
-                raise ValueError(
-                    "Invalid data format. Expected rdflib Graph or dict with 'results' key containing graphs"
+            case other:
+                logger.debug(
+                    "Invalid data format. Expected rdflib Graph or dict with 'results' key containing graphs, got %s",
+                    type(other),
                 )
+                return "Could not serialize to rdf"
         serialization_format = self.rdflib_format or self.format
         return result.serialize(format=serialization_format)
 
