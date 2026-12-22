@@ -2,7 +2,6 @@ import logging
 
 from rdflib import Graph
 from rest_framework import renderers
-from rest_framework.exceptions import APIException
 
 logger = logging.getLogger(__name__)
 
@@ -37,7 +36,7 @@ class GenericRDFBaseRenderer(renderers.BaseRenderer):
                         for prefix, namespace in graph.namespaces():
                             result.bind(prefix, namespace, override=False)
             case {"detail": detail}:
-                raise APIException(detail)
+                return detail
             case Graph():
                 # Handle case where data is a single graph
                 result = data
