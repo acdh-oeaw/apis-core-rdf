@@ -33,8 +33,13 @@ provisioning. REST framework-specific settings like the default page size
 can be set here.
 
 ``` python
-REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] = (
+REST_FRAMEWORK["DEFAULT_PERMISSION_CLASSES"] = (
     "rest_framework.permissions.DjangoModelPermissions",
+)
+REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] = (
+    "rest_framework.authentication.TokenAuthentication",
+    "rest_framework.authentication.SessionAuthentication",
+    "rest_framework.authentication.BasicAuthentication",
 )
 ```
 
