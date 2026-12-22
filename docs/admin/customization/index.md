@@ -1,5 +1,10 @@
 # Customization
 
+```{toctree}
+:hidden:
+detail.md
+```
+
 {{ project_name }} is designed to be easily customizable. This section describes how
 you can customize the views and the templates of the views that are
 shipped with {{ project_name }} by injecting classes and methods that are then
