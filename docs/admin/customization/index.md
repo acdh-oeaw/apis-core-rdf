@@ -4,18 +4,19 @@
 you can customize the views and the templates of the views that are
 shipped with {{ project_name }} by injecting classes and methods that are then
 automatically used by the generic views. The core of the logic described
-here is based on [apis_core.generic][].
+here is based on [](#apis_core.generic).
 It provides generic CRUD views and API views for all models that are
 configured to use it. To make a model use the generic functionality, it
 has to inherit from
-[apis_core.generic.abc.GenericModel][]. In
-standard {{ project_name }} those models are:
+[](#apis_core.generic.abc.GenericModel). The models in {{ project_name }} that
+inherit from [](#apis_core.generic.abc.GenericModel) are:
 
--   [apis_core.apis_metainfo.models.RootObject][]
--   [apis_core.apis_metainfo.models.Uri][]
--   [apis_core.relations.models.Relation][]
--   [apis_core.collections.models.SkosCollection][]
--   [apis_core.collections.models.SkosCollectionContentObject][]
+- [](#apis_core.uris.models.Uri)
+- [](#apis_core.entities.models.EntityID) 
+- [](#apis_core.relations.models.Relation)
+- [](#apis_core.collections.models.SkosCollection)
+- [](#apis_core.collections.models.SkosCollectionContentObject)
+- [](#apis_core.history.models.APISHistoryTableBase)
 
 The [apis_core.history][] module also
 uses the generic views for its models. This means that you can use the
@@ -39,22 +40,22 @@ on the left and a [django-tables](https://django-tables2.readthedocs.io/)
 of results on the right side.
 
 The default filterset used is
-[apis_core.generic.filtersets.GenericFilterSet][]. You can override the filterset for you models by defining
+[](#apis_core.generic.filtersets.GenericFilterSet). You can override the filterset for you models by defining
 a custom filterset class in `your_app.filtersets`. The filterset has to
 be named `<Modelname>FilterSet`, so if you have a model `Person` in your
 app `myproject`, the view looks for the filterset
 `myproject.filtersets.PersonFilterSet`. You can inherit from
-[apis_core.generic.filtersets.GenericFilterSet][] and add your customizations.
+[](#apis_core.generic.filtersets.GenericFilterSet) and add your customizations.
 
 The default table used is
-[apis_core.generic.tables.GenericTable][].
+[](#apis_core.generic.tables.GenericTable).
 You can override the table for your models by defining a custom table
 class in `your_app.tables`. The table class has to be named
 `<Modelname>Table`, so if you have a model `Person` in your app
 `myproject`, the view looks for the table class
 `myproject.tables.PersonTable`. You can inherit from
-[apis_core.generic.tables.GenericTable][] and add your customizations.
-[apis_core.generic.tables.GenericTable][] also contains a handful of useful [django table
+[](#apis_core.generic.tables.GenericTable) and add your customizations.
+[](#apis_core.generic.tables.GenericTable) also contains a handful of useful [django table
 columns](https://django-tables2.readthedocs.io/en/latest/pages/api-reference.html#columns)
 that you might want to use.
 
@@ -77,7 +78,7 @@ template to override the generic template.
 ## Create and update views
 
 The create and update views use the form
-[apis_core.generic.forms.GenericModelForm][] by default. You can override the form they use by creating
+[](#apis_core.generic.forms.GenericModelForm) by default. You can override the form they use by creating
 a custom form in `your_app.forms`. The form class has to be named
 `<Modelname>Form`, so if you have a model `Person` in your app
 `myproject`, the view looks for the form class
@@ -95,7 +96,7 @@ model is `myproject.Person`, you can use the
 
 The autocomplete views filter your model instances based on a query
 string provided. By default, the autocomplete views use
-[apis_core.generic.helpers.generate_search_filter][] to filter the model queryset. You can override the queryset
+[](#apis_core.generic.helpers.generate_search_filter) to filter the model queryset. You can override the queryset
 by creating a custom queryset for your model in `your_app.querysets`.
 The queryset function has to be named `<Modelname>AutocompleteQueryset`,
 so if you have a model `Person` in your app `myproject`, the view looks
@@ -147,7 +148,7 @@ module uses - a dict with the keys `id`, `text` and `selected_text`.
 ## Import view
 
 The import view uses the form
-[apis_core.generic.forms.GenericImportForm][] by default. You can override the form it uses by creating
+[](#apis_core.generic.forms.GenericImportForm) by default. You can override the form it uses by creating
 a custom form in `your_app.forms`. The form class has to be named
 `<ModelName>ImportForm`, so if you have a model `Person` in your app
 `myproject`, the view looks for the form class
@@ -165,7 +166,7 @@ template to override the generic template.
 
 As mentioned above, {{ project_name }} tries to find the correct class or method to
 override the ones `generic` ships. This is done using
-[apis_core.generic.helpers.first_match_via_mro][]. The method does not only look for possible overrides using
+[](#apis_core.generic.helpers.first_member_match). The method does not only look for possible overrides using
 the name of the model itself, but also using all the parent models
 following the full inheritance chain. So if all your models inherit from
 `MyAbstractModel`, you can for example create an override table for all
@@ -174,45 +175,33 @@ your models by creating a `myproject.tables.MyAbstractModelTable`.
 ## Importing data from external resources
 
 {{ project_name }} provides the structure for easily importing data from external
-resources. One main component for this are `Importer` classes. They
-always belong to a Django model, reside in the same app as the Django
-model in the `importers` module and are named after the Django model. So
-if you have an app called `myapp` with the following `models.py`:
+resources. The [](#apis_core.generic.abc.GenericModel) class defines a couple of
+core methods for importing data, those being
 
-``` python
-class Person(models.Model):
-     name = models.CharField(max_length=255)
-```
+* [](#apis_core.generic.abc.GenericModel.valid_import_url)
+* [](#apis_core.generic.abc.GenericModel.get_data_and_normalized_uri)
+* [](#apis_core.generic.abc.GenericModel.fetch_from)
+* [](#apis_core.generic.abc.GenericModel.import_from)
+* [](#apis_core.generic.abc.GenericModel.import_from_dict_subset)
+* [](#apis_core.generic.abc.GenericModel.import_data)
 
-then the respective importer should reside in `myapp.importers` and has
-to be called `PersonImporter`.
+The usual approach is to pass an external URI to `import_from`, which
+normalizes the uri. Via a signal, the [](#apis_core.uris) app then checks if
+the URI already exists in the database and if so, simply redirects to the model
+instance the URI points to; If the URI does not exist, the URI is validated.
+This means the `fetch_from` uses the `get_data_and_normalized_uri` methods
+to check if its a valid URI and if there is a method definde that can then
+wrangle the downloaded data. This is done by checking the `import_definitions`
+dict of the model, which contains a mapping between a regex and a method
+that takes the uri; this method is expected to return a dict.
 
-An importer takes two arguments to instantiate: an `uri` and a `model`.
-The importers task is then to create a model instance from this URI,
-usually by fetching data from the URI, parsing it and extracting the
-needed fields. The instance should then be returned by the
-`create_instance` method of the importer. There is
-[apis_core.generic.importers.GenericModelImporter][] which you can inherit from. It is used by default if no
-other importer is defined for the model and tries to do the right
-thing out of the box: it first looks if there is an RDF configuration
-for the URI and if that fails tries to parse the URI response as JSON.
+### Importing RDF
 
-To use this logic in forms, there is
-[apis_core.generic.forms.fields.ModelImportChoiceField][] which is based on
-[django.forms.ModelChoiceField](https://docs.djangoproject.com/en/stable/ref/forms/fields/#modelchoicefield).
-It checks if the passed value starts with `http` and if so, it uses the
-importer that fits the model and uses it to create the model instance.
-
-## Using the GenericModelImporter to import RDF
-
-The [apis_core.generic.importers.GenericModelImporter][]
-tries to parse the passed URI using the
-[apis_core.utils.rdf][] module. This
-module looks at all the existing models and uses the models
-`rdf_configs` class methods to get a list of potential
-RDF-Import config files. Those RDF-Import config files are
-[TOML](https://toml.io/) configuration files. They have three main
-attributes, which are `filters`, `attributes` and `relations`.
+The entities in [](#apis_core.entities.abc) have import definitions that use
+the `[](#apis_core.utils.rdf.load_uri_using_path) method to import data from
+rdf endpoints. This method uses [TOML](https://toml.io) configuration files
+in the `rdfconfigs` folder of the app the model resides in. Those toml files
+have three main attributes, which are `filters`, `attributes` and `relations`.
 
 The `filters` attributes are key-value pairs that define filters that
 have to match on the input data. Multiple `filters` entries can be
@@ -244,3 +233,5 @@ other type (which will be used to import the data from the URI).
 [relations]
 "apis_ontology.starbin" = { curies = "gndo:placeOfDeath", obj = "apis_ontology.place" }
 ```
+
+
