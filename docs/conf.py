@@ -50,3 +50,9 @@ html_title = "Anero"
 myst_substitutions = {
         "project_name": project
 }
+
+myst_url_schemes = {
+        "http": None,
+        "https": None,
+        "repo": "https://github.com/acdh-oeaw/apis-core-rdf/blob/main/{{ path }}"
+}
