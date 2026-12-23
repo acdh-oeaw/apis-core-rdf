@@ -42,6 +42,9 @@ class Uri(GenericModel, models.Model):
     the external object).
     """
 
+    class Config(GenericModel.Config):
+        detailview_include = ["content_object"]
+
     class Meta:
         verbose_name = _("uri")
         verbose_name_plural = _("uris")
