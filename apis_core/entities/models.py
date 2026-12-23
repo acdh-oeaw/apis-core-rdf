@@ -11,6 +11,9 @@ class EntityID(GenericModel, models.Model):
     object_id = models.PositiveIntegerField()
     content_object = GenericForeignKey("content_type", "object_id")
 
+    class Config(GenericModel.Config):
+        detailview_include = ["content_object"]
+
     class Meta:
         indexes = [
             models.Index(fields=["content_type", "object_id"]),
