@@ -117,6 +117,7 @@ class SkosCollectionContentObject(GenericModel, models.Model):
     class Config(GenericModel.Config):
         overview_section = _("Collections")
         search_initial = False
+        detailview_include = ["content_object"]
 
     collection = models.ForeignKey(SkosCollection, on_delete=models.CASCADE)
 
