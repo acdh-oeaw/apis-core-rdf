@@ -30,7 +30,7 @@ parsing is configured in a settings file.
 admin/installation.md
 admin/ontology.md
 admin/configuration.md
-admin/customization.md
+admin/customization/index.md
 admin/features.md
 admin/search.md
 ```
