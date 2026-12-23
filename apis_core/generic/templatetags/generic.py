@@ -22,12 +22,19 @@ def contenttype(model):
 
 
 @register.simple_tag
-def modeldict(instance, fields=None, exclude=None, exclude_noneditable=True):
+def modeldict(
+    instance, fields=None, exclude=None, include=None, exclude_noneditable=True
+):
     data = {}
     fields = fields or instance.Config.detailview_fields
     exclude = exclude or instance.Config.detailview_exclude
+    include = include or instance.Config.detailview_include
     for f in get_model_fields(instance):
-        if not getattr(f, "editable", False) and exclude_noneditable:
+        if (
+            not getattr(f, "editable", False)
+            and exclude_noneditable
+            and f.name not in (include or [])
+        ):
             continue
         if fields is not None and f.name not in fields:
             continue
@@ -48,24 +55,20 @@ def modeldict(instance, fields=None, exclude=None, exclude_noneditable=True):
             data[field] = fn()
         if getattr(field, "m2m_field_name", False):
             data[field] = getattr(instance, field.name).all()
-    # if there are generic foreign keys defined in the model,
-    # return the object they point to and remove the
-    # individual attributes they are composed of. if the
-    # generic fk does **not** resolve, keep everything as is
-    for field in filter(
-        lambda x: isinstance(x, GenericForeignKey), get_model_fields(instance)
-    ):
-        if getattr(instance, field.name):
-            data[field] = getattr(instance, field.name)
-            ct_field = instance._meta.get_field(field.ct_field)
-            del data[ct_field]
-            fk_field = instance._meta.get_field(field.fk_field)
-            del data[fk_field]
-    for field in filter(
-        lambda x: isinstance(x, GenericRelation), get_model_fields(instance)
-    ):
-        if getattr(instance, field.name):
-            data[field] = getattr(instance, field.name).all()
+        # if there are generic foreign keys defined in the model,
+        # return the object they point to and remove the
+        # individual attributes they are composed of. if the
+        # generic fk does **not** resolve, keep everything as is
+        if isinstance(field, GenericForeignKey):
+            if getattr(instance, field.name):
+                data[field] = getattr(instance, field.name)
+                ct_field = instance._meta.get_field(field.ct_field)
+                del data[ct_field]
+                fk_field = instance._meta.get_field(field.fk_field)
+                del data[fk_field]
+        if isinstance(field, GenericRelation):
+            if getattr(instance, field.name):
+                data[field] = getattr(instance, field.name).all()
     return data
 
 

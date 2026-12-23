@@ -41,6 +41,7 @@ class GenericModel(models.Model):
         enable_uris = True
         detailview_fields = None
         detailview_exclude = None
+        detailview_include = None
 
     @classmethod
     def check(cls, **kwargs):
